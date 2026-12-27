@@ -40,30 +40,12 @@
 <a href="deep-bazi-report.html">Deep Report</a>
 </nav>
 </div></header>
+<div class="almanac-strip"><div class="wrap"><span>ALMANAC · FULL CHART</span><span><span class="yi">DO: check the conventions</span> · <span class="ji">DON'T: take it on faith</span></span><span>BaZi as it is — entertainment first</span></div></div>
 <main><div class="wrap">
 
 <h1>BaZi Calculator — all 8 characters, no mystery fog</h1>
 
-<div class="tldr"><p><strong>TL;DR:</strong> Enter your birth date, local birth time and birth city. You get your Four Pillars （四柱 Si Zhu), Day Master （日主 Ri Zhu), Five Elements balance, Ten Gods （十神 Shi Shen) and Luck Pillars （大运 Da Yun) — calculated in your browser, with every convention stated so you can check the result elsewhere. Free, no sign-up, nothing uploaded.</p></div>
-
-<p>New to BaZi? Your zodiac animal is only 1 of the 8 characters. This page gives you all eight, and the result opens with a short guided read in plain English before the detailed tables. If you would rather climb one step at a time, start with <a href="day-master-calculator.html">Step 1: your Day Master</a>, then <a href="five-elements-balance-calculator.html">Step 2: your Five Elements</a>, and come back here for Steps 3 and 4 — Ten Gods and Luck Pillars.</p>
-
-<div class="tool">
-<form data-bazi-form data-target="chart-result" data-mode="full">
-<div><label for="birthdate">Birth date</label>
-<input id="birthdate" name="birthdate" type="date" required min="1900-01-01" max="2099-12-31"></div>
-<div><label for="birthtime">Local birth time (clock time where you were born)</label>
-<input id="birthtime" name="birthtime" type="time"></div>
-<div class="full check"><input id="unknown-time" name="unknown-time" type="checkbox">
-<label for="unknown-time" style="margin:0">I don't know my birth time (hour pillar left blank, not guessed)</label></div>
-<div><label for="city">Birth city (nearest large city is fine)</label>
-<select id="city" name="city" data-city-select></select></div>
-<fieldset><legend>Gender (only used for Luck Pillar direction, the traditional rule)</legend>
-<span class="check"><input type="radio" id="g-female" name="gender" value="female"><label for="g-female" style="margin:0">Female</label></span>
-<span class="check"><input type="radio" id="g-male" name="gender" value="male"><label for="g-male" style="margin:0">Male</label></span>
-</fieldset>
-<div class="full check"><input id="true-solar" name="true-solar" type="checkbox" checked>
-<label for="true-solar" style="margin:0">True solar time correction （真太阳时） — adjust clock time to local solar time by longitude</label></div>
+<div class="tldr"><p><strong>TL;DR:</strong> Enter your birth date, local birth time and birth city. You get your Four Pillars (Si Zhu), Day Master (Ri Zhu), Five Elements balance, Ten Gods (Shi Shen) and Luck Pillars (Da Yun) — calculated in your browser, with every convention stated so you can check the result elsewhere. Free, no sign-up, nothing uploaded.</p></div> <p>New to BaZi? Your zodiac animal is only 1 of the 8 characters. This page gives you all eight, and the result opens with a short guided read in plain English before the detailed tables. If you would rather climb one step at a time, start with <a href="day-master-calculator.html">Step 1: your Day Master</a>, then <a href="five-elements-balance-calculator.html">Step 2: your Five Elements</a>, and come back here for Steps 3 and 4 — Ten Gods and Luck Pillars.</p> <div class="tool"> <form data-bazi-form data-target="chart-result" data-mode="full"> <div><label for="birthdate">Birth date</label> <input id="birthdate" name="birthdate" type="date" required min="1900-01-01" max="2099-12-31"></div> <div><label for="birthtime">Local birth time (clock time where you were born)</label> <input id="birthtime" name="birthtime" type="time"></div> <div class="full check"><input id="unknown-time" name="unknown-time" type="checkbox"> <label for="unknown-time" style="margin:0">I don't know my birth time (hour pillar left blank, not guessed)</label></div> <div><label for="city">Birth city (nearest large city is fine)</label> <select id="city" name="city" data-city-select></select></div> <fieldset><legend>Gender (only used for Luck Pillar direction, the traditional rule)</legend> <span class="check"><input type="radio" id="g-female" name="gender" value="female"><label for="g-female" style="margin:0">Female</label></span> <span class="check"><input type="radio" id="g-male" name="gender" value="male"><label for="g-male" style="margin:0">Male</label></span> </fieldset> <div class="full check"><input id="true-solar" name="true-solar" type="checkbox" checked> <label for="true-solar" style="margin:0">True solar time correction — adjust clock time to local solar time by longitude</label></div>
 <div><label for="day-boundary">Day pillar boundary</label>
 <select id="day-boundary" name="day-boundary">
 <option value="23" selected>23:00 (traditional, most schools)</option>
@@ -79,8 +61,7 @@
 <table class="data-table">
 <thead><tr><th>Rule</th><th>What we do</th><th>Why it matters</th></tr></thead>
 <tbody>
-<tr><td>Year pillar</td><td>Changes at Li Chun （立春， Start of Spring, ~4 February), not 1 January or Lunar New Year</td><td>January/February births often get a different year pillar elsewhere</td></tr>
-<tr><td>Month pillar</td><td>Changes at the twelve Jie solar terms （节气）, computed from the Sun's longitude (low-precision formula, term instants accurate to about ±15 minutes)</td><td>Births within ~15 minutes of a term boundary can flip month pillar versus a professional almanac</td></tr>
+<tr><td>Year pillar</td><td>Changes at Li Chun (Start of Spring, ~4 February), not 1 January or Lunar New Year</td><td>January/February births often get a different year pillar elsewhere</td></tr> <tr><td>Month pillar</td><td>Changes at the twelve Jie solar terms, computed from the Sun's longitude (low-precision formula, term instants accurate to about ±15 minutes)</td><td>Births within ~15 minutes of a term boundary can flip month pillar versus a professional almanac</td></tr>
 <tr><td>Day pillar</td><td>Changes at 23:00 by default (midnight optional)</td><td>Late-night births are the most common source of disagreement</td></tr>
 <tr><td>Hour pillar</td><td>Twelve two-hour branches, from corrected local time</td><td>True solar time can move you into the previous/next double-hour</td></tr>
 <tr><td>Time zone</td><td>Historical offset and daylight saving for your birth date and city</td><td>A fixed modern offset is wrong for many older births</td></tr>
