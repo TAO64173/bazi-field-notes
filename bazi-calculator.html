@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaZi Calculator — Free Four Pillars Chart With Clear Calculation Rules</title>
+<meta name="description" content="Calculate your BaZi Four Pillars chart free: Day Master, Five Elements, Ten Gods and Luck Pillars. Transparent rules for solar terms, true solar time and time zones. No sign-up.">
+<link rel="canonical" href="https://bazi-field-notes.vercel.app/bazi-calculator.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BaZi Calculator",
+"url":"https://bazi-field-notes.vercel.app/bazi-calculator.html",
+"applicationCategory":"LifestyleApplication","operatingSystem":"Web",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this BaZi calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The full chart — Four Pillars, Day Master, Five Elements, Ten Gods and Luck Pillars — is free with no account. The calculation runs in your browser, so your birth details are not uploaded or stored. The optional Deep BaZi Report is a separate paid product; you never need it to see your chart."}},
+{"@type":"Question","name":"Why does my chart differ from another calculator?","acceptedAnswer":{"@type":"Answer","text":"Almost always one of four conventions: year boundary (Li Chun vs Lunar New Year), month boundary (exact solar term vs calendar month), day boundary (23:00 vs midnight), or true solar time correction. This page states each choice and shows the correction in minutes, so you can reproduce the same chart anywhere."}},
+{"@type":"Question","name":"What if I don't know my birth time?","acceptedAnswer":{"@type":"Answer","text":"Use the \"I don't know\" option. You still get year, month and day pillars and your Day Master, which carry most of a basic reading. The hour pillar stays blank rather than guessed, and anything that depends on it is marked as unknown instead of filled in."}},
+{"@type":"Question","name":"What is the Day Master?","acceptedAnswer":{"@type":"Answer","text":"The Day Master is the Heavenly Stem of your day pillar — the reference point for the whole chart. Ten Gods, element balance and most interpretation are read relative to it. It is closer to a \"lens\" than a personality label: the same Day Master reads very differently depending on the rest of the chart."}},
+{"@type":"Question","name":"Do I need my birth city?","acceptedAnswer":{"@type":"Answer","text":"For the most accurate hour pillar, yes. City longitude drives the true-solar-time correction, and its time zone history sets the correct UTC offset on your birth date. If you only know the country, pick the nearest large city; the correction difference is usually a few minutes."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://bazi-field-notes.vercel.app/"},
+{"@type":"ListItem","position":2,"name":"BaZi Calculator","item":"https://bazi-field-notes.vercel.app/bazi-calculator.html"}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">BaZi Field Notes <span class="zh">八字</span></a>
+<nav class="main">
+<a href="bazi-calculator.html" aria-current="page">BaZi Calculator</a>
+<a href="day-master-calculator.html">Day Master</a>
+<a href="five-elements-balance-calculator.html">Five Elements</a>
+<a href="compatibility.html">Compatibility</a>
+<a href="2027-fire-goat.html">2027 Fire Goat</a>
+<a href="deep-bazi-report.html">Deep Report</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>BaZi Calculator — all 8 characters, no mystery fog</h1>
+
+<div class="tldr"><p><strong>TL;DR:</strong> Enter your birth date, local birth time and birth city. You get your Four Pillars （四柱 Si Zhu), Day Master （日主 Ri Zhu), Five Elements balance, Ten Gods （十神 Shi Shen) and Luck Pillars （大运 Da Yun) — calculated in your browser, with every convention stated so you can check the result elsewhere. Free, no sign-up, nothing uploaded.</p></div>
+
+<p>New to BaZi? Your zodiac animal is only 1 of the 8 characters. This page gives you all eight, and the result opens with a short guided read in plain English before the detailed tables. If you would rather climb one step at a time, start with <a href="day-master-calculator.html">Step 1: your Day Master</a>, then <a href="five-elements-balance-calculator.html">Step 2: your Five Elements</a>, and come back here for Steps 3 and 4 — Ten Gods and Luck Pillars.</p>
+
+<div class="tool">
+<form data-bazi-form data-target="chart-result" data-mode="full">
+<div><label for="birthdate">Birth date</label>
+<input id="birthdate" name="birthdate" type="date" required min="1900-01-01" max="2099-12-31"></div>
+<div><label for="birthtime">Local birth time (clock time where you were born)</label>
+<input id="birthtime" name="birthtime" type="time"></div>
+<div class="full check"><input id="unknown-time" name="unknown-time" type="checkbox">
+<label for="unknown-time" style="margin:0">I don't know my birth time (hour pillar left blank, not guessed)</label></div>
+<div><label for="city">Birth city (nearest large city is fine)</label>
+<select id="city" name="city" data-city-select></select></div>
+<fieldset><legend>Gender (only used for Luck Pillar direction, the traditional rule)</legend>
+<span class="check"><input type="radio" id="g-female" name="gender" value="female"><label for="g-female" style="margin:0">Female</label></span>
+<span class="check"><input type="radio" id="g-male" name="gender" value="male"><label for="g-male" style="margin:0">Male</label></span>
+</fieldset>
+<div class="full check"><input id="true-solar" name="true-solar" type="checkbox" checked>
+<label for="true-solar" style="margin:0">True solar time correction （真太阳时） — adjust clock time to local solar time by longitude</label></div>
+<div><label for="day-boundary">Day pillar boundary</label>
+<select id="day-boundary" name="day-boundary">
+<option value="23" selected>23:00 (traditional, most schools)</option>
+<option value="0">Midnight</option>
+</select></div>
+<div class="full"><button class="btn" type="submit">Show me my 8 characters</button></div>
+</form>
+<div id="chart-result" class="result" aria-live="polite"></div>
+</div>
+
+<h2>How this calculator builds your chart (nerds, this way)</h2>
+<p>BaZi is a calendar system before it is a reading: each pillar turns at a defined astronomical or calendrical boundary, and disagreements between calculators are almost always disagreements about these boundaries.</p>
+<table class="data-table">
+<thead><tr><th>Rule</th><th>What we do</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Year pillar</td><td>Changes at Li Chun （立春， Start of Spring, ~4 February), not 1 January or Lunar New Year</td><td>January/February births often get a different year pillar elsewhere</td></tr>
+<tr><td>Month pillar</td><td>Changes at the twelve Jie solar terms （节气）, computed from the Sun's longitude (low-precision formula, term instants accurate to about ±15 minutes)</td><td>Births within ~15 minutes of a term boundary can flip month pillar versus a professional almanac</td></tr>
+<tr><td>Day pillar</td><td>Changes at 23:00 by default (midnight optional)</td><td>Late-night births are the most common source of disagreement</td></tr>
+<tr><td>Hour pillar</td><td>Twelve two-hour branches, from corrected local time</td><td>True solar time can move you into the previous/next double-hour</td></tr>
+<tr><td>Time zone</td><td>Historical offset and daylight saving for your birth date and city</td><td>A fixed modern offset is wrong for many older births</td></tr>
+</tbody>
+</table>
+
+<h2>What the chart can and cannot tell you</h2>
+<p>BaZi is a traditional Chinese framework for describing tendencies — temperament, timing, recurring themes. It is not evidence about what will happen. Readings here are for reflection and entertainment, not medical, legal, financial or mental-health advice. Anyone who guarantees an outcome from a chart is selling certainty the system itself does not contain.</p>
+
+<h2>Keep climbing</h2>
+<ul>
+<li><a href="day-master-calculator.html">Day Master Calculator</a> — just want your Day Master, and all ten compared?</li>
+<li><a href="five-elements-balance-calculator.html">Five Elements Balance Calculator</a> — see your element balance in detail, without scare tactics.</li>
+<li><a href="compatibility.html">Compatibility</a> — check your dynamic with someone, free teaser.</li>
+<li><a href="2027-fire-goat.html">2027 Fire Goat</a> — ben ming nian seasonal page.</li>
+<li><a href="deep-bazi-report.html">Deep BaZi Report</a> — the full chart read as one structured document, sample pages first.</li>
+</ul>
+
+<div class="faq">
+<h2>Questions</h2>
+<h3>Is this BaZi calculator free?</h3>
+<p>Yes. The full chart — Four Pillars, Day Master, Five Elements, Ten Gods and Luck Pillars — is free with no account. The calculation runs in your browser, so your birth details are not uploaded or stored. The optional Deep BaZi Report is a separate paid product; you never need it to see your chart.</p>
+<h3>Why does my chart differ from another calculator?</h3>
+<p>Almost always one of four conventions: year boundary (Li Chun vs Lunar New Year), month boundary (exact solar term vs calendar month), day boundary (23:00 vs midnight), or true solar time correction. This page states each choice and shows the correction in minutes, so you can reproduce the same chart anywhere.</p>
+<h3>What if I don't know my birth time?</h3>
+<p>Use the "I don't know" option. You still get year, month and day pillars and your Day Master, which carry most of a basic reading. The hour pillar stays blank rather than guessed, and anything that depends on it is marked as unknown instead of filled in.</p>
+<h3>What is the Day Master?</h3>
+<p>The Day Master is the Heavenly Stem of your day pillar — the reference point for the whole chart. Ten Gods, element balance and most interpretation are read relative to it. It is closer to a "lens" than a personality label: the same Day Master reads very differently depending on the rest of the chart.</p>
+<h3>Do I need my birth city?</h3>
+<p>For the most accurate hour pillar, yes. City longitude drives the true-solar-time correction, and its time zone history sets the correct UTC offset on your birth date. If you only know the country, pick the nearest large city; the correction difference is usually a few minutes.</p>
+</div>
+
+<p class="disclaimer"><strong>Disclaimer:</strong> For reflection and entertainment. BaZi readings describe tendencies within a traditional framework; they do not predict events and are not medical, legal, financial or mental-health advice. No cookies, no analytics, no tracking on this site.</p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<nav>
+<a href="index.html">Home</a>
+<a href="day-master-calculator.html">Day Master Calculator</a>
+<a href="five-elements-balance-calculator.html">Five Elements Balance</a>
+<a href="compatibility.html">Compatibility</a>
+<a href="2027-fire-goat.html">2027 Fire Goat</a>
+<a href="deep-bazi-report.html">Deep BaZi Report</a>
+</nav>
+<p>BaZi Field Notes — the traditional Chinese Four Pillars system, calculated transparently and explained in plain English. For reflection and entertainment; not medical, legal, financial or mental-health advice.</p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# BaZi Field Notes
+
+> BaZi as it is — the traditional Chinese Four Pillars （八字） system, calculated transparently and explained in plain English. Free browser-based tools for North America, Europe and Australia. Entry is a 30-second identity card (Western sign × Chinese animal × Day Master); guided ladder runs Day Master → Five Elements → Ten Gods → Luck Pillars; compatibility invite loop and 2027 Fire Goat ben ming nian seasonal page. No sign-up, no uploaded birth data, no cookies or tracking. For reflection and entertainment; not medical, legal, financial or mental-health advice.
+
+## Tools
+
+- [BaZi Calculator](https://bazi-field-notes.vercel.app/bazi-calculator.html): Free Four Pillars chart — Day Master, Five Elements, Ten Gods, Luck Pillars. Year changes at Li Chun, month at Jie solar terms, day boundary 23:00 by default, optional true solar time correction shown in minutes.
+- [Day Master Calculator](https://bazi-field-notes.vercel.app/day-master-calculator.html): Step 1 for beginners. Find your Day Master （日主） from your birth date; all ten Heavenly Stems compared.
+- [Five Elements Balance Calculator](https://bazi-field-notes.vercel.app/five-elements-balance-calculator.html): Step 2. Wood, Fire, Earth, Metal, Water distribution, visible and hidden stems counted separately; a missing element is common and not a defect.
+
+- [Compatibility](https://bazi-field-notes.vercel.app/compatibility.html): Two birth dates, animal harmony/clash and Day Master element dynamic, score-free witty verdict, invite link carrying only animal and Day Master.
+- [2027 Fire Goat](https://bazi-field-notes.vercel.app/2027-fire-goat.html): Ben ming nian guide for Goat-born readers, wear-red tradition, Lunar New Year 2027-02-06 vs Li Chun boundary, personal 2027 teaser.
+
+## Product
+
+- [Deep BaZi Report](https://bazi-field-notes.vercel.app/deep-bazi-report.html): Planned 15–25 page PDF reading, US$29.99 one-time (ladder: compatibility US$9.99, annual update US$19.99), sample excerpt on page, giftable, 72-hour delivery or full refund, pre-orders open after sample pages publish. Tendencies and reflection questions, not predictions.
+
+## Conventions
+
+- Year pillar boundary: Li Chun （立春）, solar longitude 315 degrees.
+- Month pillar boundary: twelve Jie solar terms （节气）, computed from solar longitude.
+- Day pillar boundary: 23:00 by default, midnight optional.
+- True solar time: longitude correction plus equation of time, shown in minutes.
+- Historical time zone offsets and daylight saving applied via IANA zones.

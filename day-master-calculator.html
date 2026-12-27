@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day Master Calculator — Find Your BaZi Day Master Free</title>
+<meta name="description" content="Find your BaZi Day Master （日主） from your birth date. See all ten Day Masters compared — element, yin/yang, strengths and blind spots — in plain English.">
+<link rel="canonical" href="https://bazi-field-notes.vercel.app/day-master-calculator.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Day Master Calculator",
+"url":"https://bazi-field-notes.vercel.app/day-master-calculator.html",
+"applicationCategory":"LifestyleApplication","operatingSystem":"Web",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a Day Master in BaZi?","acceptedAnswer":{"@type":"Answer","text":"The Day Master is the Heavenly Stem of the day you were born, one of ten stems across the Five Elements in yin and yang forms. Every other element in the chart is interpreted relative to it, which is why practitioners start there. It describes a default style, not a fixed fate."}},
+{"@type":"Question","name":"Can I find my Day Master without my birth time?","acceptedAnswer":{"@type":"Answer","text":"Yes, in almost all cases. The day pillar runs on a 60-day cycle, so birth date alone determines it. Only births between 23:00 and midnight are ambiguous, because schools disagree on whether the day changes at 23:00 or midnight. This calculator flags that window instead of guessing."}},
+{"@type":"Question","name":"Is one Day Master better than another?","acceptedAnswer":{"@type":"Answer","text":"No. Each of the ten has strengths and failure modes, and the chart around it matters more than the stem itself. A \"weak\" Day Master in a supportive season often reads better than a \"strong\" one under heavy pressure. Rankings of Day Masters are marketing, not BaZi."}},
+{"@type":"Question","name":"How is Day Master different from a zodiac sign?","acceptedAnswer":{"@type":"Answer","text":"A Western Sun sign comes from the Sun's position on your birth date and repeats yearly. A Day Master comes from a 60-day stem-branch cycle, so it shifts every day and combines with month, season and hour. The two systems answer different questions and are not interchangeable."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://bazi-field-notes.vercel.app/"},
+{"@type":"ListItem","position":2,"name":"Day Master Calculator","item":"https://bazi-field-notes.vercel.app/day-master-calculator.html"}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">BaZi Field Notes <span class="zh">八字</span></a>
+<nav class="main">
+<a href="bazi-calculator.html">BaZi Calculator</a>
+<a href="day-master-calculator.html" aria-current="page">Day Master</a>
+<a href="five-elements-balance-calculator.html">Five Elements</a>
+<a href="compatibility.html">Compatibility</a>
+<a href="2027-fire-goat.html">2027 Fire Goat</a>
+<a href="deep-bazi-report.html">Deep Report</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Step 1: Your Day Master — are you a tree, a candle, or a river?</h1>
+
+<div class="tldr"><p><strong>TL;DR:</strong> Your Day Master （日主 Ri Zhu) is the Heavenly Stem of your day pillar — one of ten stems, each an element in yin or yang form. Enter your birth date to find yours, then compare all ten in one table. It is a starting lens for a BaZi reading, not a personality verdict.</p></div>
+
+<p>If you only know your zodiac animal, start here: the animal is the branch of your birth year, 1 of 8 characters. The Day Master is the character practitioners actually start from, because everything else in the chart — Five Elements, Ten Gods, Luck Pillars — is read relative to it.</p>
+
+<div class="tool">
+<form data-day-master-form>
+<div><label for="birthdate">Birth date</label>
+<input id="birthdate" name="birthdate" type="date" required min="1900-01-01" max="2099-12-31"></div>
+<div class="full"><button class="btn" type="submit">Reveal my Day Master</button></div>
+</form>
+<div id="day-master-result" class="result" aria-live="polite"></div>
+</div>
+
+<h2>All ten Day Masters, side by side</h2>
+<p>Each Day Master is a Heavenly Stem （天干 Tian Gan): five elements, each in a yang and a yin form, traditionally pictured as a natural image — tall tree and vine, sun and candle, mountain and garden soil, axe and jewellery, river and rain.</p>
+<table class="data-table">
+<thead><tr><th>Day Master</th><th>Element</th><th>Often described as</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><td>甲 Jia</td><td>Yang Wood</td><td>Direct, growth-oriented, principled</td><td>Rigidity when plans change</td></tr>
+<tr><td>乙 Yi</td><td>Yin Wood</td><td>Adaptable, diplomatic, persistent</td><td>Indecision, people-pleasing</td></tr>
+<tr><td>丙 Bing</td><td>Yang Fire</td><td>Expressive, warm, visible</td><td>Burnout, impatience</td></tr>
+<tr><td>丁 Ding</td><td>Yin Fire</td><td>Focused, perceptive, quietly intense</td><td>Overthinking, mood swings</td></tr>
+<tr><td>戊 Wu</td><td>Yang Earth</td><td>Steady, reliable, big-picture</td><td>Stubbornness, slow to start</td></tr>
+<tr><td>己 Ji</td><td>Yin Earth</td><td>Practical, nurturing, detail-aware</td><td>Worry, absorbing others' problems</td></tr>
+<tr><td>庚 Geng</td><td>Yang Metal</td><td>Decisive, loyal, action-first</td><td>Bluntness, conflict-prone</td></tr>
+<tr><td>辛 Xin</td><td>Yin Metal</td><td>Precise, aesthetic, self-aware</td><td>Sensitivity to criticism</td></tr>
+<tr><td>壬 Ren</td><td>Yang Water</td><td>Curious, mobile, idea-rich</td><td>Restlessness, unfinished projects</td></tr>
+<tr><td>癸 Gui</td><td>Yin Water</td><td>Intuitive, patient, observant</td><td>Withdrawal, vague boundaries</td></tr>
+</tbody>
+</table>
+<p class="muted">These are traditional shorthand descriptions. Two people with the same Day Master can read very differently once season, element balance and Ten Gods are included.</p>
+
+<h2>Why birth time rarely changes your Day Master</h2>
+<p>The day pillar follows a continuous 60-day cycle, so your Day Master depends almost entirely on birth date. The exception is births between 23:00 and midnight: many schools start the new day pillar at 23:00. If you were born in that window, check both dates on the <a href="bazi-calculator.html">full BaZi Calculator</a> and see which reading fits your experience better.</p>
+
+<h2>Next steps</h2>
+<ul>
+<li><a href="five-elements-balance-calculator.html">Step 2: Five Elements Balance Calculator</a> — how the elements distribute around your Day Master.</li>
+<li><a href="bazi-calculator.html">Steps 3–4: full BaZi Calculator</a> — Ten Gods and Luck Pillars on your complete chart.</li>
+<li><a href="compatibility.html">Compatibility</a> — check your dynamic with someone, free teaser.</li>
+<li><a href="2027-fire-goat.html">2027 Fire Goat</a> — ben ming nian seasonal page.</li>
+<li><a href="deep-bazi-report.html">Deep BaZi Report</a> — the whole chart read as one document.</li>
+</ul>
+
+<div class="faq">
+<h2>Questions</h2>
+<h3>What is a Day Master in BaZi?</h3>
+<p>The Day Master is the Heavenly Stem of the day you were born, one of ten stems across the Five Elements in yin and yang forms. Every other element in the chart is interpreted relative to it, which is why practitioners start there. It describes a default style, not a fixed fate.</p>
+<h3>Can I find my Day Master without my birth time?</h3>
+<p>Yes, in almost all cases. The day pillar runs on a 60-day cycle, so birth date alone determines it. Only births between 23:00 and midnight are ambiguous, because schools disagree on whether the day changes at 23:00 or midnight. This calculator flags that window instead of guessing.</p>
+<h3>Is one Day Master better than another?</h3>
+<p>No. Each of the ten has strengths and failure modes, and the chart around it matters more than the stem itself. A "weak" Day Master in a supportive season often reads better than a "strong" one under heavy pressure. Rankings of Day Masters are marketing, not BaZi.</p>
+<h3>How is Day Master different from a zodiac sign?</h3>
+<p>A Western Sun sign comes from the Sun's position on your birth date and repeats yearly. A Day Master comes from a 60-day stem-branch cycle, so it shifts every day and combines with month, season and hour. The two systems answer different questions and are not interchangeable.</p>
+</div>
+
+<p class="disclaimer"><strong>Disclaimer:</strong> For reflection and entertainment. Not medical, legal, financial or mental-health advice. No cookies, no analytics, no tracking on this site.</p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<nav>
+<a href="index.html">Home</a>
+<a href="bazi-calculator.html">BaZi Calculator</a>
+<a href="five-elements-balance-calculator.html">Five Elements Balance</a>
+<a href="compatibility.html">Compatibility</a>
+<a href="2027-fire-goat.html">2027 Fire Goat</a>
+<a href="deep-bazi-report.html">Deep BaZi Report</a>
+</nav>
+<p>BaZi Field Notes — the traditional Chinese Four Pillars system, calculated transparently and explained in plain English. For reflection and entertainment; not medical, legal, financial or mental-health advice.</p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

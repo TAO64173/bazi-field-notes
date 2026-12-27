@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Elements Balance Calculator — Your BaZi Element Chart, Explained</title>
+<meta name="description" content="See your BaZi Five Elements balance — Wood, Fire, Earth, Metal, Water — and what a missing or dominant element actually means. Free, no sign-up, no scare tactics.">
+<link rel="canonical" href="https://bazi-field-notes.vercel.app/five-elements-balance-calculator.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Five Elements Balance Calculator",
+"url":"https://bazi-field-notes.vercel.app/five-elements-balance-calculator.html",
+"applicationCategory":"LifestyleApplication","operatingSystem":"Web",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does a missing element in BaZi mean?","acceptedAnswer":{"@type":"Answer","text":"Usually less than websites claim. Eight characters cannot cover five elements evenly, and hidden stems inside branches often hold the \"missing\" element. Practitioners look at the whole pattern — Day Master strength, season, and whether elements generate or control each other smoothly — before calling anything a problem."}},
+{"@type":"Question","name":"Can I balance my elements with colors, objects or a name change?","acceptedAnswer":{"@type":"Answer","text":"Those are folk remedies with no reliable evidence behind them, and they are a common upsell. If a color or routine genuinely helps you feel settled, that is reason enough to keep it; just do not pay premium prices for a promised metaphysical correction."}},
+{"@type":"Question","name":"Why do two calculators show different element percentages?","acceptedAnswer":{"@type":"Answer","text":"They count differently: visible characters only, hidden stems included, or season-weighted. Percentages also shift if the chart itself differs due to solar-term or true-solar-time conventions. This page labels its method and shows both counts so you can compare like with like."}},
+{"@type":"Question","name":"Which element should I want more of?","acceptedAnswer":{"@type":"Answer","text":"That depends on your Day Master and the chart's overall pattern, which is exactly what a full reading examines. \"More of the missing one\" is not a safe default; adding pressure to an already pressured Day Master is a classic misreading."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://bazi-field-notes.vercel.app/"},
+{"@type":"ListItem","position":2,"name":"Five Elements Balance Calculator","item":"https://bazi-field-notes.vercel.app/five-elements-balance-calculator.html"}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">BaZi Field Notes <span class="zh">八字</span></a>
+<nav class="main">
+<a href="bazi-calculator.html">BaZi Calculator</a>
+<a href="day-master-calculator.html">Day Master</a>
+<a href="five-elements-balance-calculator.html" aria-current="page">Five Elements</a>
+<a href="compatibility.html">Compatibility</a>
+<a href="2027-fire-goat.html">2027 Fire Goat</a>
+<a href="deep-bazi-report.html">Deep Report</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Step 2: Five Elements — how much Fire is in there, exactly?</h1>
+
+<div class="tldr"><p><strong>TL;DR:</strong> Enter your birth details to see how Wood 木， Fire 火， Earth 土， Metal 金 and Water 水 distribute across your Four Pillars. A missing element is common and is not a defect to "fix" by buying something; what matters is how the elements interact around your Day Master.</p></div>
+
+<p>The Five Elements （五行 Wu Xing) are the traditional Chinese model of how things generate and control each other — Wood feeds Fire, Fire produces Earth, Earth bears Metal, Metal collects Water, Water nourishes Wood. In a BaZi chart every stem and branch carries an element, so your eight characters form a small ecology around your <a href="day-master-calculator.html">Day Master</a>.</p>
+
+<div class="tool">
+<form data-bazi-form data-target="elements-result" data-mode="elements">
+<div><label for="birthdate">Birth date</label>
+<input id="birthdate" name="birthdate" type="date" required min="1900-01-01" max="2099-12-31"></div>
+<div><label for="birthtime">Local birth time (clock time where you were born)</label>
+<input id="birthtime" name="birthtime" type="time"></div>
+<div class="full check"><input id="unknown-time" name="unknown-time" type="checkbox">
+<label for="unknown-time" style="margin:0">I don't know my birth time (hour pillar left blank, not guessed)</label></div>
+<div><label for="city">Birth city (nearest large city is fine)</label>
+<select id="city" name="city" data-city-select></select></div>
+<fieldset><legend>Gender (only used for Luck Pillar direction, the traditional rule)</legend>
+<span class="check"><input type="radio" id="g-female" name="gender" value="female"><label for="g-female" style="margin:0">Female</label></span>
+<span class="check"><input type="radio" id="g-male" name="gender" value="male"><label for="g-male" style="margin:0">Male</label></span>
+</fieldset>
+<div class="full check"><input id="true-solar" name="true-solar" type="checkbox" checked>
+<label for="true-solar" style="margin:0">True solar time correction （真太阳时） — adjust clock time to local solar time by longitude</label></div>
+<div><label for="day-boundary">Day pillar boundary</label>
+<select id="day-boundary" name="day-boundary">
+<option value="23" selected>23:00 (traditional, most schools)</option>
+<option value="0">Midnight</option>
+</select></div>
+<div class="full"><button class="btn" type="submit">Count my elements</button></div>
+</form>
+<div id="elements-result" class="result" aria-live="polite"></div>
+</div>
+
+<h2>How the count works</h2>
+<p>Element percentages are meaningless without a counting method, so here is ours, and the result above shows both counts side by side.</p>
+<table class="data-table">
+<thead><tr><th>Method</th><th>What is counted</th><th>When it changes the picture</th></tr></thead>
+<tbody>
+<tr><td>Visible only</td><td>4 stems + 4 branches</td><td>Quick view; misses hidden stems</td></tr>
+<tr><td>With hidden stems</td><td>Adds stems stored inside each branch （藏干 Cang Gan)</td><td>An element "missing" visibly may be present hidden</td></tr>
+<tr><td>Weighted by season</td><td>Month branch counts more</td><td>Same count, different strength in different seasons</td></tr>
+</tbody>
+</table>
+
+<h2>"I'm missing an element!" (Relax. Read this.)</h2>
+<p>No. With eight characters across five elements, missing one visibly is statistically ordinary, and hidden stems often contain it anyway. Traditional reading looks at whether your Day Master is supported or pressured overall, and whether the elements present can circulate (for example Wood feeding Fire, Fire producing Earth). Be cautious with anyone who diagnoses a "missing element" and then sells the remedy; that sequence is a sales funnel, not a reading.</p>
+
+<h2>The five elements at a glance</h2>
+<p>Two cycles run through the tradition: a generating cycle （相生 Xiang Sheng), where each element nourishes the next, and a controlling cycle （相克 Xiang Ke), where each element restrains another.</p>
+<table class="data-table">
+<thead><tr><th>Element</th><th>Generates</th><th>Controls</th><th>Everyday associations</th></tr></thead>
+<tbody>
+<tr><td>Wood 木 Mu</td><td>Fire</td><td>Earth</td><td>Growth, planning, flexibility</td></tr>
+<tr><td>Fire 火 Huo</td><td>Earth</td><td>Metal</td><td>Expression, visibility, warmth</td></tr>
+<tr><td>Earth 土 Tu</td><td>Metal</td><td>Water</td><td>Stability, digestion of experience, trust</td></tr>
+<tr><td>Metal 金 Jin</td><td>Water</td><td>Wood</td><td>Structure, standards, letting go</td></tr>
+<tr><td>Water 水 Shui</td><td>Wood</td><td>Fire</td><td>Curiosity, movement, reflection</td></tr>
+</tbody>
+</table>
+
+<h2>Next steps</h2>
+<ul>
+<li><a href="day-master-calculator.html">Step 1: Day Master Calculator</a> — the reference point your elements are read around.</li>
+<li><a href="bazi-calculator.html">Steps 3–4: full BaZi Calculator</a> — Ten Gods and Luck Pillars on your complete chart.</li>
+<li><a href="compatibility.html">Compatibility</a> — check your dynamic with someone, free teaser.</li>
+<li><a href="2027-fire-goat.html">2027 Fire Goat</a> — ben ming nian seasonal page.</li>
+<li><a href="deep-bazi-report.html">Deep BaZi Report</a> — element balance read in context, not as a shopping list.</li>
+</ul>
+
+<div class="faq">
+<h2>Questions</h2>
+<h3>What does a missing element in BaZi mean?</h3>
+<p>Usually less than websites claim. Eight characters cannot cover five elements evenly, and hidden stems inside branches often hold the "missing" element. Practitioners look at the whole pattern — Day Master strength, season, and whether elements generate or control each other smoothly — before calling anything a problem.</p>
+<h3>Can I balance my elements with colors, objects or a name change?</h3>
+<p>Those are folk remedies with no reliable evidence behind them, and they are a common upsell. If a color or routine genuinely helps you feel settled, that is reason enough to keep it; just do not pay premium prices for a promised metaphysical correction.</p>
+<h3>Why do two calculators show different element percentages?</h3>
+<p>They count differently: visible characters only, hidden stems included, or season-weighted. Percentages also shift if the chart itself differs due to solar-term or true-solar-time conventions. This page labels its method and shows both counts so you can compare like with like.</p>
+<h3>Which element should I want more of?</h3>
+<p>That depends on your Day Master and the chart's overall pattern, which is exactly what a full reading examines. "More of the missing one" is not a safe default; adding pressure to an already pressured Day Master is a classic misreading.</p>
+</div>
+
+<p class="disclaimer"><strong>Disclaimer:</strong> For reflection and entertainment. Not medical, legal, financial or mental-health advice. No cookies, no analytics, no tracking on this site.</p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<nav>
+<a href="index.html">Home</a>
+<a href="bazi-calculator.html">BaZi Calculator</a>
+<a href="day-master-calculator.html">Day Master Calculator</a>
+<a href="compatibility.html">Compatibility</a>
+<a href="2027-fire-goat.html">2027 Fire Goat</a>
+<a href="deep-bazi-report.html">Deep BaZi Report</a>
+</nav>
+<p>BaZi Field Notes — the traditional Chinese Four Pillars system, calculated transparently and explained in plain English. For reflection and entertainment; not medical, legal, financial or mental-health advice.</p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
