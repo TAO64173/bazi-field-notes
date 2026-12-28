@@ -10,10 +10,13 @@
 
 - [Compatibility](https://bazi-field-notes.vercel.app/compatibility.html): Two birth dates, animal harmony/clash and Day Master element dynamic, score-free witty verdict, invite link carrying only animal and Day Master.
 - [2027 Fire Goat](https://bazi-field-notes.vercel.app/2027-fire-goat.html): Ben ming nian guide for Goat-born readers, wear-red tradition, Lunar New Year 2027-02-06 vs Li Chun boundary, personal 2027 teaser.
+- [2027 Animal Ranking](https://bazi-field-notes.vercel.app/2027-animal-ranking.html): All 12 animals ranked for the Fire Goat year by traditional branch relation to the Goat — Horse (six-harmony) first, Goat ben ming nian seventh, Ox (clash) last; shareable ranking card. Entertainment, not prediction.
 
 ## Product
 
-- [Deep BaZi Report](https://bazi-field-notes.vercel.app/deep-bazi-report.html): Planned 15–25 page PDF reading, US$29.99 one-time (ladder: compatibility US$9.99, annual update US$19.99), sample excerpt on page, giftable, 72-hour delivery or full refund, pre-orders open after sample pages publish. Tendencies and reflection questions, not predictions.
+- [Deep BaZi Report](https://bazi-field-notes.vercel.app/deep-bazi-report.html): Planned 15–25 page PDF reading, US$29.99 one-time (ladder: compatibility US$9.99, annual update US$19.99), complete fictional sample published in full, giftable, 14-day doesn't-sound-like-you refund plus technical-failure refund, 72-hour delivery, pre-orders not open yet. Tendencies and reflection questions, not predictions.
+- [Deep BaZi Report Sample](https://bazi-field-notes.vercel.app/sample-deep-report.html): Complete fictional sample of the US$29.99 Deep BaZi Report ("Maya", invented chart reproducible in the free calculator) — Day Master, Five Elements, Ten Gods, Luck Pillars, 2027 Fire Goat year, twelve monthly themes, included/not-included list and guarantee wording.
+- [Compatibility Full Read Sample](https://bazi-field-notes.vercel.app/sample-compatibility-report.html): Complete fictional sample of the US$9.99 Compatibility Full Read ("June and Theo", invented charts) — animal dynamic, Day Master interaction, five-element complementarity, communication and repair, twelve months side by side. No percentage score, no verdict.
 
 ## Conventions
 

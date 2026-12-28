@@ -502,6 +502,15 @@ if (typeof document !== 'undefined') {
  trackEvent('invite_arrival');
  }
  }
+ var rankingCopyBtn = document.querySelector('[data-copy-ranking]');
+ if (rankingCopyBtn) {
+ rankingCopyBtn.addEventListener('click', function () {
+ var text = '2027 Fire Goat year, all 12 animals ranked: 1 Horse, 2 Rabbit, 3 Pig, 4 Dragon, 5 Snake, 6 Tiger, 7 Goat (wear red), 8 Monkey, 9 Rooster, 10 Dog, 11 Rat, 12 Ox. The one to watch in 2027 is not the Goat — it is the Ox. Full ranking with receipts: https://bazi-field-notes.vercel.app/2027-animal-ranking.html';
+ if (navigator.clipboard) navigator.clipboard.writeText(text);
+ trackEvent('copy_ranking');
+ this.textContent = 'Copied — go send it to an Ox';
+ });
+ }
  document.querySelectorAll('select[data-city-select]').forEach(function (sel) {
  CITIES.forEach(function (c, i) {
  var opt = document.createElement('option');
