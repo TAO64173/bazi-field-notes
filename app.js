@@ -1,9 +1,40 @@
 /* BaZi Field Notes — deterministic Four Pillars calculator.
- Runs entirely in the browser. No birth data is uploaded or stored.
+ Chart calculation runs entirely in the browser; birth details are never
+ uploaded or stored. The only network calls are anonymous aggregate event
+ counts (button clicks / pageviews, no personal fields) — see trackEvent.
  Conventions: year changes at Li Chun; month changes at Jie solar terms
  (solar longitude computed astronomically); day boundary 23:00 by default;
  historical time zone/DST via Intl; optional true solar time correction. */
 'use strict';
+
+/* TODO(parent): fill in real values from the existing CDL Supabase project
+ before deploying. The anon key is public-safe ONLY with the insert-only
+ RLS policy in ../supabase-bazi-events.sql applied. Until filled, events
+ are silently skipped. */
+var SUPABASE_URL = 'https://drynemkwzojppgddgxcu.supabase.co';
+var SUPABASE_ANON_KEY = 'sb_publishable_tpkBo5oGcapgdWiI0GVVWw_EHBeKFQB';
+
+/* Anonymous aggregate share-rate counting. Sends only the event name;
+ no IP is stored server-side by us, no birth data, no identifiers,
+ no cookies. Fire-and-forget: failure is silent and never blocks UI. */
+function trackEvent(event) {
+ try {
+ if (typeof fetch === 'undefined') return;
+ if (!SUPABASE_URL || SUPABASE_URL.indexOf('PLACEHOLDER') === 0) return;
+ if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.indexOf('PLACEHOLDER') === 0) return;
+ fetch(SUPABASE_URL + '/rest/v1/bazi_events', {
+ method: 'POST',
+ headers: {
+ 'apikey': SUPABASE_ANON_KEY,
+ 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+ 'Content-Type': 'application/json',
+ 'Prefer': 'return=minimal'
+ },
+ body: JSON.stringify({ event: event }),
+ keepalive: true
+ }).catch(function () {});
+ } catch (e) { /* counting must never break the tool */ }
+}
 
 var STEMS = [
  { zh: '甲', pinyin: 'Jia', element: 0, yang: true },
@@ -462,6 +493,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = BaZi;
 /* ---------------- Browser UI (skipped under Node) ---------------- */
 if (typeof document !== 'undefined') {
  document.addEventListener('DOMContentLoaded', function () {
+ var pagePath = window.location.pathname;
+ if (pagePath === '/' || /\/index\.html$/.test(pagePath)) trackEvent('pageview_home');
+ if (/\/compatibility\.html$/.test(pagePath)) {
+ trackEvent('pageview_compat');
+ var arrivalParams = new URLSearchParams(window.location.search);
+ if (arrivalParams.get('fromAnimal') && arrivalParams.get('fromDM') !== null) {
+ trackEvent('invite_arrival');
+ }
+ }
  document.querySelectorAll('select[data-city-select]').forEach(function (sel) {
  CITIES.forEach(function (c, i) {
  var opt = document.createElement('option');
@@ -614,7 +654,7 @@ if (typeof document !== 'undefined') {
  ? 'on, correction ' + (c.correctionMinutes >= 0 ? '+' : '') + c.correctionMinutes +
  ' minutes (longitude + equation of time ' + c.equationOfTimeMinutes + ' min)'
  : 'off') + '; time used: ' + c.localTimeUsed + '</li>' +
- '<li>Calculated locally in your browser. Nothing was uploaded or stored.</li></ul></details>' +
+ '<li>Calculated locally in your browser. Your birth details were not uploaded or stored.</li></ul></details>' +
  '<p><button type="button" class="btn btn-secondary" data-copy-chart>Copy my shareable chart card</button></p>';
  mount.innerHTML = html;
  var btn = mount.querySelector('[data-copy-chart]');
@@ -630,6 +670,7 @@ if (typeof document !== 'undefined') {
  'Jie-term month, day boundary ' + c.dayBoundary + ', true solar time ' +
  (c.trueSolarTime ? 'on (' + c.correctionMinutes + ' min)' : 'off');
  if (navigator.clipboard) navigator.clipboard.writeText(text);
+ trackEvent('copy_chart');
  btn.textContent = 'Copied — go share it';
  });
  }
@@ -699,6 +740,7 @@ if (typeof document !== 'undefined') {
  'adds birth time and city for Ten Gods and Luck Pillars.</p>';
  mount.querySelector('[data-copy-identity]').addEventListener('click', function () {
  if (navigator.clipboard) navigator.clipboard.writeText(identityShareText(id));
+ trackEvent('copy_identity');
  this.textContent = 'Copied — go share it';
  });
  mount.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -772,10 +814,12 @@ if (typeof document !== 'undefined') {
  var text = nameA + ' the ' + idA.animal + ' × ' + nameB + ' the ' + idB.animal + '. ' +
  t.animalLine + ' ' + t.verdict + ' Check yours: ' + inviteUrl;
  if (navigator.clipboard) navigator.clipboard.writeText(text);
+ trackEvent('copy_compat');
  this.textContent = 'Copied — go share it';
  });
  mount.querySelector('[data-copy-invite]').addEventListener('click', function () {
  if (navigator.clipboard) navigator.clipboard.writeText(inviteUrl);
+ trackEvent('copy_invite');
  this.textContent = 'Invite link copied';
  });
  mount.scrollIntoView({ behavior: 'smooth', block: 'start' });

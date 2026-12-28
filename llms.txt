@@ -1,6 +1,6 @@
 # BaZi Field Notes
 
-> BaZi as it is — the traditional Chinese Four Pillars system, calculated transparently and explained in plain English. Free browser-based tools for North America, Europe and Australia. Entry is a 30-second identity card (Western sign × Chinese animal × Day Master); guided ladder runs Day Master → Five Elements → Ten Gods → Luck Pillars; compatibility invite loop and 2027 Fire Goat ben ming nian seasonal page. No sign-up, no uploaded birth data, no cookies or tracking. For reflection and entertainment; not medical, legal, financial or mental-health advice.
+> BaZi as it is — the traditional Chinese Four Pillars system, calculated transparently and explained in plain English. Free browser-based tools for North America, Europe and Australia. Entry is a 30-second identity card (Western sign × Chinese animal × Day Master); guided ladder runs Day Master → Five Elements → Ten Gods → Luck Pillars; compatibility invite loop and 2027 Fire Goat ben ming nian seasonal page. No sign-up, no uploaded birth data, no cookies or third-party tracking (anonymous aggregate click counts only). For reflection and entertainment; not medical, legal, financial or mental-health advice.
 
 ## Tools
 
