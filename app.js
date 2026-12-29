@@ -511,6 +511,15 @@ if (typeof document !== 'undefined') {
  this.textContent = 'Copied — go send it to an Ox';
  });
  }
+ var agegapCopyBtn = document.querySelector('[data-copy-agegap]');
+ if (agegapCopyBtn) {
+ agegapCopyBtn.addEventListener('click', function () {
+ var text = 'Chinese zodiac age gap, checked: 4 or 8 years apart = always harmony-triangle teammates. 6 years = always the clash. 3 or 9 years = anything from six-harmony (Tiger x Pig) to nothing at all — the 3-6-9 taboo is a rhyme, not math. Full table: https://bazi-field-notes.vercel.app/chinese-zodiac-age-gap.html';
+ if (navigator.clipboard) navigator.clipboard.writeText(text);
+ trackEvent('copy_agegap');
+ this.textContent = 'Copied — go settle the family argument';
+ });
+ }
  document.querySelectorAll('select[data-city-select]').forEach(function (sel) {
  CITIES.forEach(function (c, i) {
  var opt = document.createElement('option');

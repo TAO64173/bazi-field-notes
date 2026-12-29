@@ -12,6 +12,8 @@
 - [2027 Fire Goat](https://bazi-field-notes.vercel.app/2027-fire-goat.html): Ben ming nian guide for Goat-born readers, wear-red tradition, Lunar New Year 2027-02-06 vs Li Chun boundary, personal 2027 teaser.
 - [2027 Animal Ranking](https://bazi-field-notes.vercel.app/2027-animal-ranking.html): All 12 animals ranked for the Fire Goat year by traditional branch relation to the Goat — Horse (six-harmony) first, Goat ben ming nian seventh, Ox (clash) last; shareable ranking card. Entertainment, not prediction.
 
+- [Chinese Zodiac Age Gap](https://bazi-field-notes.vercel.app/chinese-zodiac-age-gap.html): The 3-6-9 age-gap taboo debunked with branch math — 4/8 years always harmony triangle, 6 always clash, 3/9 mixed including six-harmony Tiger-Pig; full 0-12 gap table. Entertainment, not relationship advice.
+
 ## Product
 
 - [Deep BaZi Report](https://bazi-field-notes.vercel.app/deep-bazi-report.html): Planned 15–25 page PDF reading, US$29.99 one-time (ladder: compatibility US$9.99, annual update US$19.99), complete fictional sample published in full, giftable, 14-day doesn't-sound-like-you refund plus technical-failure refund, 72-hour delivery, pre-orders not open yet. Tendencies and reflection questions, not predictions.
