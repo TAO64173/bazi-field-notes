@@ -14,6 +14,9 @@
 
 - [Chinese Zodiac Age Gap](https://bazi-field-notes.vercel.app/chinese-zodiac-age-gap.html): The 3-6-9 age-gap taboo debunked with branch math — 4/8 years always harmony triangle, 6 always clash, 3/9 mixed including six-harmony Tiger-Pig; full 0-12 gap table. Entertainment, not relationship advice.
 
+- [How Accurate Is BaZi?](https://bazi-field-notes.vercel.app/how-accurate-is-bazi.html): Method and honest limits — calculation accuracy (conventions, reproducible fixtures, ~15-minute solar-term precision) separated from predictive claims, which we do not make. Anti-scare, no remedy sales.
+- [BaZi Calculator Compared](https://bazi-field-notes.vercel.app/bazi-calculator-vs.html): Honest comparison vs generic free calculators on boundaries, true solar time, historical DST, privacy and pricing transparency, including rows where established competitors are stronger.
+
 ## Product
 
 - [Deep BaZi Report](https://bazi-field-notes.vercel.app/deep-bazi-report.html): Planned 15–25 page PDF reading, US$29.99 one-time (ladder: compatibility US$9.99, annual update US$19.99), complete fictional sample published in full, giftable, 14-day doesn't-sound-like-you refund plus technical-failure refund, 72-hour delivery, pre-orders not open yet. Tendencies and reflection questions, not predictions.

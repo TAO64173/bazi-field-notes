@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Accurate Is BaZi? Our Method, Fixtures and Honest Limits</title>
+<meta name="description" content="Two different questions hide inside 'is BaZi accurate': can the chart be calculated correctly, and does it predict anything? We answer the first with published fixtures and conventions, and the second honestly: no. Solar terms from astronomical longitude, true solar time shown in minutes, limits stated.">
+<link rel="canonical" href="https://bazi-field-notes.vercel.app/how-accurate-is-bazi.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How Accurate Is BaZi? Our Method, Fixtures and Honest Limits",
+"url":"https://bazi-field-notes.vercel.app/how-accurate-is-bazi.html",
+"description":"Calculation accuracy vs predictive claims in BaZi: solar terms computed from astronomical solar longitude, Li Chun year boundary, true solar time correction shown in minutes, published test fixtures, and stated limits. Entertainment and reflection, not prediction."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is BaZi scientifically accurate?","acceptedAnswer":{"@type":"Answer","text":"No. BaZi is a traditional Chinese calendar framework, not a validated predictive science. What can be accurate is the calculation: the Four Pillars follow deterministic calendar rules, so a chart can be computed correctly or incorrectly. We publish our conventions and test fixtures so you can check the arithmetic. Whether the interpretation means anything is left to you; we present it as cultural entertainment and reflection."}},
+{"@type":"Question","name":"Why do two BaZi calculators give different charts?","acceptedAnswer":{"@type":"Answer","text":"Almost always conventions, not errors: year boundary at Li Chun vs Lunar New Year, day boundary at 23:00 vs midnight, and true solar time correction on vs off. Near a boundary these choices flip a pillar. Our calculator prints its conventions next to every result and lets you toggle the contested ones, so a difference becomes explainable instead of mysterious."}},
+{"@type":"Question","name":"How precise are your solar term times?","acceptedAnswer":{"@type":"Answer","text":"Solar terms are computed from astronomical solar longitude (a low-precision Meeus formula, about 0.01 degrees), which puts term instants within roughly 15 minutes. For 2024 that gives Li Chun on February 4 at 08:27 UTC, 16:27 Beijing time, matching published almanac values. Births within minutes of a boundary should be treated as uncertain either way."}},
+{"@type":"Question","name":"What if I don't know my birth time?","acceptedAnswer":{"@type":"Answer","text":"Then the hour pillar is withheld rather than guessed, and the other three pillars still stand. The identity card and Day Master need only your birth date. Anyone who fills in a missing birth time silently is inventing one eighth of your chart."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://bazi-field-notes.vercel.app/"},
+{"@type":"ListItem","position":2,"name":"BaZi Calculator","item":"https://bazi-field-notes.vercel.app/bazi-calculator.html"},
+{"@type":"ListItem","position":3,"name":"How Accurate Is BaZi?","item":"https://bazi-field-notes.vercel.app/how-accurate-is-bazi.html"}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">BaZi Field Notes <span class="zh">八字</span></a>
+<nav class="main">
+<a href="bazi-calculator.html">BaZi Calculator</a>
+<a href="day-master-calculator.html">Day Master</a>
+<a href="five-elements-balance-calculator.html">Five Elements</a>
+<a href="compatibility.html">Compatibility</a>
+<a href="2027-fire-goat.html">2027 Fire Goat</a>
+<a href="deep-bazi-report.html">Deep Report</a>
+</nav>
+</div></header>
+<div class="almanac-strip"><div class="wrap"><span>ALMANAC · METHOD</span><span><span class="yi">DO: check our working</span> · <span class="ji">DON'T: buy a remedy for a calendar</span></span><span>BaZi as it is — entertainment first</span></div></div>
+<main><div class="wrap">
+
+<h1>How accurate is BaZi? Two questions, two answers</h1>
+<div class="tldr"><p><strong>TL;DR:</strong> "Is BaZi accurate?" mixes two questions. <strong>Can the chart be calculated correctly?</strong> Yes — the Four Pillars are deterministic calendar arithmetic, and this page shows our conventions, test fixtures and error bars so you can verify us. <strong>Does it predict your life?</strong> No evidence says so, and we won't pretend otherwise. BaZi here is a 2,000-year-old cultural framework presented for reflection and entertainment — calculated as carefully as we can, claimed as modestly as we should.</p></div>
+
+<h2>What "accurate calculation" means here</h2>
+<p>A BaZi chart is four stem-branch pairs derived from your birth moment. Every step is a rule, and every rule has a stated convention on this site:</p>
+<table class="data-table">
+<thead><tr><th>Piece</th><th>Our convention</th><th>Why / alternative</th></tr></thead>
+<tbody>
+<tr><td>Year pillar</td><td>Turns at <strong>Li Chun</strong> (solar longitude 315°), early February</td><td>Classical BaZi practice. Lunar New Year is the folk boundary; placemats use it, charts shouldn't.</td></tr>
+<tr><td>Month pillar</td><td>Turns at the twelve <strong>Jie solar terms</strong>, computed from astronomical solar longitude</td><td>No hardcoded tables that expire; term instants good to ~15 minutes (see limits).</td></tr>
+<tr><td>Day pillar</td><td>Unbroken 60-day cycle; day rolls at <strong>23:00 by default</strong>, midnight optional</td><td>Schools disagree; it's a toggle, printed on your result, not hidden.</td></tr>
+<tr><td>Hour pillar</td><td><strong>True solar time</strong>: longitude correction + equation of time, shown in minutes, can be switched off</td><td>Clock time is political; the Sun over your birthplace is what tradition reads. Correction magnitude is displayed, never silent.</td></tr>
+<tr><td>Time zones</td><td>Historical offsets and DST via IANA zones (your browser's tz database)</td><td>A 1990 New York birth is read as EDT, a 1985 Sydney birth as AEDT — wartime and rule changes included.</td></tr>
+<tr><td>Unknown birth time</td><td>Hour pillar <strong>withheld</strong></td><td>Guessing would invent one eighth of the chart. Three honest pillars beat four with a fabricated one.</td></tr>
+</tbody>
+</table>
+
+<h2>Receipts: fixtures you can reproduce</h2>
+<p>Our engine is checked against cases with known answers. Run them in the <a href="bazi-calculator.html">calculator</a> and compare:</p>
+<table class="data-table">
+<thead><tr><th>Case</th><th>Expected</th><th>What it proves</th></tr></thead>
+<tbody>
+<tr><td>Beijing, 2000-01-01 12:00</td><td>己卯 · 丙子 · 戊午 · 戊午 (true solar on, −18 min; same pillars off)</td><td>Day-cycle anchor (2000-01-01 = 戊午) and correction reporting</td></tr>
+<tr><td>New York, 1990-06-15 09:30 EDT</td><td>庚午 · 壬午 · 辛亥 · 壬辰</td><td>Historical DST and North American longitude handling</td></tr>
+<tr><td>Sydney, 1985-11-20 23:30 AEDT</td><td>乙丑 year, 丁亥 month; day pillar differs between 23:00 and midnight boundaries</td><td>Southern-hemisphere DST and the day-boundary toggle doing real work</td></tr>
+<tr><td>Beijing, 2024-02-03 vs 2024-02-05 noon</td><td>癸卯 (Water Rabbit) before Li Chun → 甲辰 · 丙寅 after</td><td>Year flips at the solar term instant (2024 Li Chun: Feb 4, 08:27 UTC = 16:27 Beijing, matching almanacs), not at Lunar New Year</td></tr>
+</tbody>
+</table>
+<p class="muted">If another calculator disagrees with ours on your chart, check the boundary conventions first — that explains nearly every discrepancy we've ever seen, including ones where the other tool was the careful one.</p>
+
+<h2>Honest limits</h2>
+<ul>
+<li><strong>Solar-term precision ~15 minutes.</strong> We use a low-precision astronomical formula (Meeus), accurate to about 0.01° of solar longitude. Born within minutes of Li Chun or a month boundary? Your chart is genuinely uncertain, and any tool claiming otherwise is overconfident.</li>
+<li><strong>Finite city list.</strong> 27 cities across North America, Europe and Australia, plus Beijing as reference. If your birthplace isn't listed, the nearest city in the same time zone is usually within a few minutes of solar correction — but it is an approximation.</li>
+<li><strong>Equation of time</strong> uses a standard approximation good to under a minute; we have not independently verified it against a high-precision ephemeris.</li>
+<li><strong>Identity card shortcuts.</strong> The 30-second card is date-only: January/early-February births can sit either side of Li Chun, and a 23:00+ birth can shift the Day Master. The card says so; the full calculator resolves it.</li>
+<li><strong>Interpretation is tradition, not measurement.</strong> Ten Gods, Luck Pillars and element balance are read the classical way and phrased as tendencies and reflection questions. No percentages, no "80% accurate," no deterministic claims about health, money or marriage — and nothing to buy to "fix" your chart.</li>
+</ul>
+
+<h2>Why we show all this</h2>
+<p>Plenty of fortune sites ask for trust and offer testimonials. We'd rather offer arithmetic. If the calculation is checkable and the claims are modest, the fun part — <a href="index.html">your identity card</a>, <a href="compatibility.html">your dynamic with someone</a>, <a href="2027-animal-ranking.html">where your animal lands in 2027</a> — doesn't need scare tactics to hold up. Weather forecast, not a verdict.</p>
+<p>Comparing tools before you commit your birth date to one? See <a href="bazi-calculator-vs.html">how this calculator differs from generic free ones</a>, or read the <a href="sample-deep-report.html">complete fictional sample report</a> to judge the writing before any purchase.</p>
+
+<div class="faq">
+<h2>Questions</h2>
+<h3>Is BaZi scientific?</h3>
+<p>No — and any site that says otherwise is selling something. The calendar math is exact; the meaning assigned to it is cultural tradition. We keep those two ledgers separate.</p>
+<h3>Why did another site give me a different animal?</h3>
+<p>Probably a January or early-February birth read against Lunar New Year instead of Li Chun. In BaZi the year turns at Li Chun (around February 4); before it, you belong to the previous year's animal. Our result prints which boundary was used.</p>
+<h3>Can you tell me my lucky element to buy?</h3>
+<p>We can tell you your element distribution — that's arithmetic. Selling you objects to fix it is where we stop. A missing element is common, not a defect.</p>
+<h3>What do you do with my birth details?</h3>
+<p>Nothing leaves your browser; the chart is computed locally. We count anonymous button clicks in aggregate to see if the cards get shared — no cookies, no profiles, no birth data stored.</p>
+</div>
+
+<p class="disclaimer"><strong>Disclaimer:</strong> For reflection and entertainment. BaZi readings describe tendencies within a traditional framework; they do not predict events and are not medical, legal, financial or mental-health advice. No cookies, no third-party tracking; we count anonymous button clicks in aggregate to see if the cards get shared — birth details never leave your browser.</p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<nav>
+<a href="index.html">Home</a>
+<a href="bazi-calculator.html">BaZi Calculator</a>
+<a href="day-master-calculator.html">Day Master Calculator</a>
+<a href="five-elements-balance-calculator.html">Five Elements Balance</a>
+<a href="compatibility.html">Compatibility</a>
+<a href="2027-fire-goat.html">2027 Fire Goat</a>
+<a href="deep-bazi-report.html">Deep BaZi Report</a>
+</nav>
+<p>BaZi Field Notes — the traditional Chinese Four Pillars system, calculated transparently and explained in plain English. For reflection and entertainment; not medical, legal, financial or mental-health advice.</p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaZi Calculator Compared: Conventions, Privacy and What "Free" Hides</title>
+<meta name="description" content="Free BaZi calculators differ less in features than in conventions: Li Chun vs Lunar New Year, 23:00 vs midnight, true solar time on or off, and what happens to your birth data. An honest comparison table — including where other tools are stronger than ours.">
+<link rel="canonical" href="https://bazi-field-notes.vercel.app/bazi-calculator-vs.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"BaZi Calculator Compared: Conventions, Privacy and What Free Hides",
+"url":"https://bazi-field-notes.vercel.app/bazi-calculator-vs.html",
+"description":"How BaZi Field Notes compares with generic free BaZi calculators on year/month/day boundaries, true solar time, historical time zones, privacy, beginner guidance and pricing transparency. Honest table, including competitor strengths."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the best free BaZi calculator?","acceptedAnswer":{"@type":"Answer","text":"It depends what you value. If you want the deepest chart output, established tools with Zi Wei Dou Shu, three languages or decades of content go further than we do. If you want conventions printed next to the result, birth details that never leave your browser, and a beginner ladder instead of a wall of tables, that is what we built. Check the comparison table for the trade-offs rather than trusting any single ranking, including ours."}},
+{"@type":"Question","name":"Why do free BaZi calculators disagree on my chart?","acceptedAnswer":{"@type":"Answer","text":"Conventions: year boundary at Li Chun vs Lunar New Year, day boundary at 23:00 vs midnight, true solar time correction applied or not, and whether historical daylight saving is handled. Near a boundary any of these flips a pillar. A trustworthy calculator states its choices; ours prints them on every result."}},
+{"@type":"Question","name":"Do free BaZi calculators store my birth date?","acceptedAnswer":{"@type":"Answer","text":"Many compute server-side, which means your birth details are sent to their servers; some require accounts. Ours runs entirely in your browser with no sign-up and no upload. We count anonymous button clicks in aggregate, with no cookies and no profiles."}},
+{"@type":"Question","name":"Is a paid BaZi report worth it over free tools?","acceptedAnswer":{"@type":"Answer","text":"Only if the writing is. Free charts are plentiful and some are excellent; what paid reports sell is interpretation, structure and giftability. Judge by a complete sample before paying — we publish ours in full, labelled fictional, with a 14-day doesn't-sound-like-you refund and technical-failure refund on paid tiers."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://bazi-field-notes.vercel.app/"},
+{"@type":"ListItem","position":2,"name":"BaZi Calculator","item":"https://bazi-field-notes.vercel.app/bazi-calculator.html"},
+{"@type":"ListItem","position":3,"name":"Calculator Compared","item":"https://bazi-field-notes.vercel.app/bazi-calculator-vs.html"}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">BaZi Field Notes <span class="zh">八字</span></a>
+<nav class="main">
+<a href="bazi-calculator.html">BaZi Calculator</a>
+<a href="day-master-calculator.html">Day Master</a>
+<a href="five-elements-balance-calculator.html">Five Elements</a>
+<a href="compatibility.html">Compatibility</a>
+<a href="2027-fire-goat.html">2027 Fire Goat</a>
+<a href="deep-bazi-report.html">Deep Report</a>
+</nav>
+</div></header>
+<div class="almanac-strip"><div class="wrap"><span>ALMANAC · COMPARED</span><span><span class="yi">DO: compare conventions</span> · <span class="ji">DON'T: trust a star rating with no reviews</span></span><span>BaZi as it is — entertainment first</span></div></div>
+<main><div class="wrap">
+
+<h1>BaZi calculators compared: it's the conventions, not the features</h1>
+<div class="tldr"><p><strong>TL;DR:</strong> Free BaZi calculators mostly compute the same eight characters. Where they differ — and where your chart can silently change — is <strong>conventions</strong>: Li Chun vs Lunar New Year, 23:00 vs midnight, true solar time on or off, historical DST handled or ignored, and whether your birth details are uploaded. Below is an honest table, including rows where established competitors beat us. We'd rather lose a comparison row than win it with a claim we can't cash.</p></div>
+
+<h2>The comparison table</h2>
+<table class="data-table">
+<thead><tr><th>Question to ask any calculator</th><th>BaZi Field Notes (us)</th><th>Generic free calculators</th></tr></thead>
+<tbody>
+<tr><td>Year boundary</td><td>Li Chun (solar longitude 315°), stated on result</td><td>Varies; some use Lunar New Year without saying so — January births get the wrong animal</td></tr>
+<tr><td>Month boundary</td><td>Jie solar terms computed from astronomical longitude</td><td>Often hardcoded tables; usually fine, occasionally stale or timezone-shifted</td></tr>
+<tr><td>Day boundary</td><td>23:00 default, midnight toggle, printed</td><td>Fixed silently, either way; 23:00–24:00 births can't tell</td></tr>
+<tr><td>True solar time</td><td>Longitude + equation of time, correction shown in minutes, optional</td><td>Sometimes applied invisibly, sometimes absent; rarely quantified</td></tr>
+<tr><td>Historical DST / time zones</td><td>IANA rules via your browser (EDT 1990, AEDT 1985 verified in fixtures)</td><td>Often current offset only — older births in DST countries can shift an hour pillar</td></tr>
+<tr><td>Unknown birth time</td><td>Hour pillar withheld, not guessed</td><td>Some default to noon or midnight without flagging it</td></tr>
+<tr><td>Where calculation happens</td><td>Your browser; no sign-up, no upload, no cookies</td><td>Frequently server-side; accounts and email capture are common</td></tr>
+<tr><td>Beginner guidance</td><td>Ladder: identity card → Day Master → Five Elements → full chart</td><td>Full chart immediately; powerful if you already read BaZi, a wall if you don't</td></tr>
+<tr><td>Compatibility</td><td>Free teaser + invite link (animal + Day Master only), no fake percentage</td><td>Ranges from free full reads to paywalled scores; percentages are invented precision</td></tr>
+<tr><td>Paid interpretation</td><td>Complete fictional samples published; 14-day "doesn't sound like you" + technical-failure refund</td><td>Excerpts or none; refund policies vary from generous to none</td></tr>
+<tr><td>Depth beyond BaZi</td><td><strong>BaZi only</strong> — no Zi Wei Dou Shu, no Feng Shui suite</td><td>Established tools often add Zi Wei, annual forecasts, courses — genuinely deeper if you want them</td></tr>
+<tr><td>Languages / content library</td><td>English only, small site, growing</td><td>Multi-language and decade-deep libraries exist; we can't match that yet</td></tr>
+<tr><td>Social proof</td><td>New site; no review wall, and we won't fabricate one</td><td>Some show large user counts and testimonials — check whether they're independently verifiable</td></tr>
+</tbody>
+</table>
+<p class="muted">Named competitors we respect: FateTell (polished app, giftable reports, real App Store presence), FateBook (generous free reading), Tenmiki (BaZi + Zi Wei, three languages, method pages), bazi.cards (deep content library), Joey Yap (the English-language education standard). If one of them fits you better, use it — the calendar doesn't care whose website computes it.</p>
+
+<h2>Where we deliberately differ</h2>
+<h3>Anti-scare as a feature</h3>
+<p>Ben ming nian pages elsewhere often funnel toward remedies, talismans and "clash year" anxiety. Our <a href="2027-fire-goat.html">2027 Fire Goat guide</a> says wear red because your family wishes you well — a hug, not a shield you must buy — and our <a href="2027-animal-ranking.html">2027 ranking</a> puts the Goat mid-table with the Ox clash as the honest headline. Entertainment first is a product decision, not a disclaimer we hide behind.</p>
+<h3>Checkable over impressive</h3>
+<p>Our <a href="how-accurate-is-bazi.html">method page</a> publishes conventions, reproducible fixtures and error bars (~15-minute solar-term precision, finite city list). A calculator that shows its working can be wrong in ways you can find; one that shows only testimonials can't.</p>
+<h3>Identity before chart</h3>
+<p>Most tools open with eight characters and ten gods. We open with a <a href="index.html">30-second identity card</a> — Western sign × Chinese animal × Day Master — because half of Americans don't know their animal yet, and nobody shares a table of hidden stems with their mom. Depth is one click deeper, in ladder order.</p>
+
+<h2>How to choose in two minutes</h2>
+<ol>
+<li><strong>Born in January/early February, or 23:00–01:00?</strong> Conventions decide your chart. Pick a tool that prints them (ours does; check theirs).</li>
+<li><strong>Privacy-sensitive?</strong> Prefer browser-local, no-account tools.</li>
+<li><strong>Want Zi Wei, courses, community?</strong> Established platforms win; start there.</li>
+<li><strong>Considering paying?</strong> Read a complete sample first — <a href="sample-deep-report.html">ours is published in full</a> — and check the refund wording before the price.</li>
+</ol>
+<p>Then run your chart in the <a href="bazi-calculator.html">free calculator</a> and see whether the conventions line on your result matches what you expected. That one line is the whole comparison in miniature.</p>
+
+<div class="faq">
+<h2>Questions</h2>
+<h3>Are you saying other calculators are inaccurate?</h3>
+<p>No. Most compute the same calendar; differences come from stated or unstated conventions. We're arguing for stating them, not for our monopoly on arithmetic.</p>
+<h3>Why no star ratings or user counts here?</h3>
+<p>Because we don't have reviews to show yet, and invented social proof is exactly the practice this page criticises. When real readers say things, we'll quote them with permission.</p>
+<h3>What does "free" hide on this site?</h3>
+<p>Free forever: identity card, full chart, compatibility teaser, ranking and guides. Paid, when pre-orders open: compatibility full read US$9.99, deep report US$29.99, annual update US$19.99 — samples first, guarantee in writing, no subscription trap.</p>
+</div>
+
+<p class="disclaimer"><strong>Disclaimer:</strong> For reflection and entertainment. BaZi readings describe tendencies within a traditional framework; they do not predict events and are not medical, legal, financial or mental-health advice. No cookies, no third-party tracking; we count anonymous button clicks in aggregate to see if the cards get shared — birth details never leave your browser.</p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<nav>
+<a href="index.html">Home</a>
+<a href="bazi-calculator.html">BaZi Calculator</a>
+<a href="day-master-calculator.html">Day Master Calculator</a>
+<a href="five-elements-balance-calculator.html">Five Elements Balance</a>
+<a href="compatibility.html">Compatibility</a>
+<a href="2027-fire-goat.html">2027 Fire Goat</a>
+<a href="deep-bazi-report.html">Deep BaZi Report</a>
+</nav>
+<p>BaZi Field Notes — the traditional Chinese Four Pillars system, calculated transparently and explained in plain English. For reflection and entertainment; not medical, legal, financial or mental-health advice.</p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
