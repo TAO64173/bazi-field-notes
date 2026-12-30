@@ -17,6 +17,8 @@
 - [How Accurate Is BaZi?](https://bazi-field-notes.vercel.app/how-accurate-is-bazi.html): Method and honest limits — calculation accuracy (conventions, reproducible fixtures, ~15-minute solar-term precision) separated from predictive claims, which we do not make. Anti-scare, no remedy sales.
 - [BaZi Calculator Compared](https://bazi-field-notes.vercel.app/bazi-calculator-vs.html): Honest comparison vs generic free calculators on boundaries, true solar time, historical DST, privacy and pricing transparency, including rows where established competitors are stronger.
 
+- [Free 2027 Fire Goat Guide](https://bazi-field-notes.vercel.app/free-2027-guide.html): Free one-page almanac for the 2027 Fire Goat year — all 12 animals in one line each, ben ming nian wear-red tradition, Li Chun (~2027-02-04) and Lunar New Year (2027-02-06) dates. Email delivery with double opt-in via Kit; solar-term email every two weeks, unsubscribe any time.
+
 ## Product
 
 - [Deep BaZi Report](https://bazi-field-notes.vercel.app/deep-bazi-report.html): Planned 15–25 page PDF reading, US$29.99 one-time (ladder: compatibility US$9.99, annual update US$19.99), complete fictional sample published in full, giftable, 14-day doesn't-sound-like-you refund plus technical-failure refund, 72-hour delivery, pre-orders not open yet. Tendencies and reflection questions, not predictions.
