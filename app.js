@@ -477,8 +477,27 @@ function compatibilityTeaser(a, b) {
  'clash': 'Verdict: spicy dynamic. High chemistry, bring a referee for board games.',
  'neutral': 'Verdict: open dynamic. No script — which is its own kind of luck.'
  };
+ var pairKey = [elA, elB].sort().join('+');
+ var pairingNames = {
+ 'Wood+Wood': 'Two Trees, One Forest', 'Fire+Wood': 'Kindling & the Hearth',
+ 'Earth+Wood': 'Roots in Good Soil', 'Metal+Wood': 'The Pruned Garden',
+ 'Water+Wood': 'Rain on Young Leaves', 'Fire+Fire': 'Two Lanterns',
+ 'Earth+Fire': 'Ashes to Garden', 'Fire+Metal': 'Forge & Blade',
+ 'Fire+Water': 'Steam', 'Earth+Earth': 'Two Hills',
+ 'Earth+Metal': 'Ore in the Mountain', 'Earth+Water': 'Riverbanks',
+ 'Metal+Metal': 'Two Bells', 'Metal+Water': 'Spring from Stone',
+ 'Water+Water': 'Two Rivers'
+ };
+ var pairingStories = {
+ 'same': elA + ' meets ' + elB + ': instant recognition, shared blind spots included.',
+ 'feeds': elA + ' feeds ' + elB + ': one refuels, the other glows — notice who does which.',
+ 'fed-by': elB + ' feeds ' + elA + ': support flows one way until you rebalance it on purpose.',
+ 'controls': elA + ' checks ' + elB + ': editor meets draft; rotate who holds the red pen.',
+ 'controlled-by': elB + ' checks ' + elA + ': useful friction, as long as it stays seasoning.'
+ };
  return { animalRelation: ar, elementRelation: er, animalLine: animalLine,
- elementLine: elementLine, verdict: verdicts[ar] };
+ elementLine: elementLine, verdict: verdicts[ar],
+ pairingName: pairingNames[pairKey], pairingStory: pairingStories[er] };
 }
 
 var BaZi = {
@@ -822,15 +841,16 @@ if (typeof document !== 'undefined') {
  mount.innerHTML = '<div class="identity-card"><span class="identity-vertical" aria-hidden="true">COMPATIBILITY</span><div class="identity-kicker">Your dynamic — free teaser</div>' +
  '<div class="identity-headline">' + esc(nameA) + ' the ' + idA.animal + ' × ' +
  esc(nameB) + ' the ' + idB.animal + '</div>' +
+ '<p><strong>Your pairing: ' + esc(t.pairingName) + '.</strong> ' + esc(t.pairingStory) + '</p>' +
  '<p>' + esc(t.animalLine) + '</p><p>' + esc(t.elementLine) + '</p>' +
  '<p><strong>' + esc(t.verdict) + '</strong> No score — the tradition does not hand out percentages, ' +
  'and neither do we.</p></div>' +
+ '<p class="muted">Send them the link — they add their own details, you both see the match. The invite link carries only your animal and Day Master, never your birth date.</p>' +
  '<p><button type="button" class="btn btn-secondary" data-copy-compat>Copy our dynamic card</button> ' +
- '<button type="button" class="btn btn-secondary" data-copy-invite>Copy invite link for someone else</button></p>' +
- '<p class="muted">The invite link carries only your animal and Day Master — not your birth date.</p>';
+ '<button type="button" class="btn btn-secondary" data-copy-invite>Copy invite link for someone else</button></p>';
  mount.querySelector('[data-copy-compat]').addEventListener('click', function () {
  var text = nameA + ' the ' + idA.animal + ' × ' + nameB + ' the ' + idB.animal + '. ' +
- t.animalLine + ' ' + t.verdict + ' Check yours: ' + inviteUrl;
+ 'Our pairing: ' + t.pairingName + '. ' + t.pairingStory + ' ' + t.verdict + ' Check yours: ' + inviteUrl;
  if (navigator.clipboard) navigator.clipboard.writeText(text);
  trackEvent('copy_compat');
  this.textContent = 'Copied — go share it';
