@@ -6,6 +6,7 @@
 
 - [BaZi Calculator](https://bazi-field-notes.vercel.app/bazi-calculator.html): Free Four Pillars chart — Day Master, Five Elements, Ten Gods, Luck Pillars. Year changes at Li Chun, month at Jie solar terms, day boundary 23:00 by default, optional true solar time correction shown in minutes.
 - [Day Master Calculator](https://bazi-field-notes.vercel.app/day-master-calculator.html): Step 1 for beginners. Find your Day Master from your birth date; all ten Heavenly Stems compared.
+- [What Is a Day Master in BaZi?](https://bazi-field-notes.vercel.app/day-master-meaning.html): All 10 Day Masters explained — element, polarity, traditional image (tall tree to rain) and one-line personality — plus how to find yours and how each element meets the 2027 Fire Goat year. No ranking of stems.
 - [Five Elements Balance Calculator](https://bazi-field-notes.vercel.app/five-elements-balance-calculator.html): Step 2. Wood, Fire, Earth, Metal, Water distribution, visible and hidden stems counted separately; a missing element is common and not a defect.
 
 - [Compatibility](https://bazi-field-notes.vercel.app/compatibility.html): Two birth dates, animal harmony/clash and Day Master element dynamic, score-free witty verdict, invite link carrying only animal and Day Master.
