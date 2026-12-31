@@ -758,7 +758,7 @@ if (typeof document !== 'undefined') {
  function identityShareText(id) {
  return id.western.name + ' on the outside, ' + id.yearElement + ' ' + id.animal +
  ' × ' + id.dayMasterLabel + ' on the inside. ' + DAY_MASTER_LINES[id.dayMasterIndex] +
- ' My animal sign was only 1 of 8 characters — BaZi Field Notes';
+ ' My animal sign was only 1 of 8 characters. What\'s your inside character? https://bazi-field-notes.vercel.app/';
  }
 
  var idForm = document.querySelector('form[data-identity-form]');
